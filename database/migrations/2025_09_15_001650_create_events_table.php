@@ -14,7 +14,7 @@ return new class extends Migration
     {
         Schema::create('events', function (Blueprint $table) {
             $table->id();
-            $table->foreignIdFor(User::class);
+            $table->foreignId('organizer_id')->constrained('users');
             $table->string('title');
             $table->string('slug')->unique();
             $table->text('description')->nullable();
